@@ -90,6 +90,22 @@ app/src/main/java/com/nida/nexora/
 - Passwords are handled by Firebase Authentication and are not stored by the app.
 - `google-services.json` is not included in this repository.
 
+## Privacy
+
+| Data | Where it is kept |
+|---|---|
+| Name, email and sign-in details | Firebase Authentication |
+| Notes (text, tags, folders, reminder times) | On the device and in Cloud Firestore |
+| Tasks and image files | On the device only |
+
+- The app includes no advertising or analytics libraries.
+- Cloud notes are **not end-to-end encrypted**; the owner of the Firebase project can read them.
+- The local database is not encrypted by the app, and signing out does not erase it.
+- Deleting a note replaces its cloud copy with a deletion marker.
+- There is no in-app account deletion yet. Accounts and cloud data can be removed from the Firebase console.
+
+Anyone who builds this project uses their own Firebase project and is responsible for the data stored in it.
+
 ## Testing
 
 32 manual black-box test cases were executed on a physical Android device, and all passed. Automated tests are not yet included.
@@ -106,6 +122,7 @@ app/src/main/java/com/nida/nexora/
 - [ ] Restore reminders after restart
 - [ ] Formatting for selected text
 - [ ] Unit and UI tests
+- [ ] In-app account and data deletion
 
 ## Author
 
